@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ledger — Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo"><span class="dot"></span> Ledger</div>
+    <div class="user">
+      <span id="who">—</span>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm">Log out</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h2>Inventory</h2>
+        <p>Create, view, update and delete items stored in PostgreSQL.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Create / Edit form -->
+      <aside class="panel">
+        <h3 id="formTitle">Add item</h3>
+        <p class="hint">Fill in the details and save.</p>
+
+        <div id="editingBanner" class="editing-banner"></div>
+
+        <input type="hidden" id="itemId" />
+
+        <div class="field">
+          <label for="name">Name *</label>
+          <input id="name" type="text" placeholder="Wireless Mouse" />
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <input id="category" type="text" placeholder="Electronics" />
+        </div>
+
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" type="number" min="0" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="price">Price (₹)</label>
+          <input id="price" type="number" min="0" step="0.01" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Short note about the item..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button id="saveBtn" class="btn btn-primary">Save item</button>
+          <button id="resetBtn" class="btn btn-ghost">Clear</button>
+        </div>
+      </aside>
+
+      <!-- List -->
+      <main>
+        <div class="toolbar">
+          <input id="search" type="text" placeholder="Search by name…" />
+          <button id="refreshBtn" class="btn btn-ghost">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px">ID</th>
+                <th>Item</th>
+                <th>Category</th>
+                <th style="width:70px">Qty</th>
+                <th style="width:100px">Price</th>
+                <th style="width:150px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty" style="display:none">
+            <div class="big">Nothing here yet</div>
+            <div>Add your first item using the form on the left.</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
